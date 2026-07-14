@@ -1,0 +1,359 @@
+/* Horus Awards theme — dark + gold, layered over MaterializeCSS. */
+
+:root, :root[data-theme="dark"] {
+  --bg: #1c1a19;
+  --bg-alt: #262220;
+  --panel: #2f2a27;
+  --gold: #c69a5d;
+  --gold-light: #d9b784;
+  --text: #f3efe9;
+  --muted: #b3aaa0;
+  --danger: #e57373;
+  --border: var(--border);
+  --thumb: var(--thumb);
+}
+
+/* Day (light) theme — toggled via [data-theme="light"] on <html>. */
+:root[data-theme="light"] {
+  --bg: #f4efe8;
+  --bg-alt: #ece4d7;
+  --panel: #ffffff;
+  --gold: #b07d2b;
+  --gold-light: #8f6620;
+  --text: #2a241f;
+  --muted: #6f665c;
+  --danger: #c0392b;
+  --border: #e2d9cb;
+  --thumb: #e0d7c8;
+}
+:root[data-theme="light"] .hero { background: radial-gradient(ellipse at top, #ffffff 0%, var(--bg) 70%); }
+:root[data-theme="light"] .card-tile,
+:root[data-theme="light"] .panel { box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+:root[data-theme="light"] select.browser-default option { background-color: #ffffff; }
+:root[data-theme="light"] .admin-table.striped tbody tr:nth-child(odd) { background: rgba(0,0,0,0.03); }
+:root[data-theme="light"] .nav-icon-link:hover { background: rgba(0,0,0,0.05); }
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Sticky footer: body is a column that fills the viewport; the footer host is
+   pushed to the bottom when content is short. */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+#site-footer { margin-top: auto; }
+main { flex: 1 0 auto; }
+
+.container { width: 90%; max-width: 1200px; }
+a { color: var(--gold-light); }
+.grey-text { color: var(--muted) !important; }
+h1, h2, h3, h4, h5, h6 { font-weight: 700; letter-spacing: 0.02em; }
+
+/* ---- Buttons ---- */
+.gold-btn, .btn.gold-btn {
+  background: var(--gold);
+  color: #1c1a19;
+  font-weight: 600;
+  border-radius: 24px;
+}
+/* Brightness hover keeps dark text readable in BOTH themes (in light mode
+   --gold-light is darker, so swapping the background there hurt contrast). */
+.gold-btn:hover, .btn.gold-btn:hover { background: var(--gold); filter: brightness(1.08); }
+.btn-outline, .btn.btn-outline {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  border-radius: 24px;
+}
+.btn-outline:hover, .btn.btn-outline:hover {
+  background: rgba(198,154,93,0.14);
+  color: var(--gold-light);
+}
+
+/* ---- Navbar ---- */
+.horus-nav { background: var(--bg); box-shadow: none; border-bottom: 1px solid var(--border); }
+.horus-nav .brand-logo { display: flex; align-items: center; gap: 8px; font-weight: 800; letter-spacing: 3px; }
+.logo-mark {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border: 2px solid var(--gold); color: var(--gold);
+  border-radius: 6px; font-weight: 800;
+}
+.logo-mark.big { width: 64px; height: 64px; font-size: 28px; }
+.horus-nav ul a { color: var(--text); }
+
+/* Icon nav links (colorless, uniform) */
+.nav-icon-link {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 64px; padding: 0 14px; color: var(--text);
+}
+.nav-icon-link:hover { color: var(--gold-light); background: rgba(255,255,255,0.04); }
+.nav-ico { width: 22px; height: 22px; display: block; }
+.nav-bell { position: relative; }
+.nav-cta { color: #1c1a19 !important; margin-left: 6px; }
+
+/* Red circular unread counter on the bell */
+.notif-badge {
+  position: absolute; top: 12px; right: 4px;
+  min-width: 18px; height: 18px; line-height: 18px; padding: 0 4px;
+  background: #e53935; color: #fff; border-radius: 50%;
+  font-size: 10px; font-weight: 700; text-align: center;
+  box-shadow: 0 0 0 2px var(--bg);
+}
+.sidenav { background: var(--bg-alt); }
+.sidenav a { color: var(--text) !important; }
+/* Beat Materialize's `.sidenav li > a { display:block }` so the icon and label
+   sit on one aligned row. */
+.sidenav li > a.nav-icon-link {
+  display: flex; align-items: center; height: 48px; line-height: 48px; padding: 0 22px;
+}
+.sidenav .nav-ico { width: 22px; height: 22px; margin-right: 16px; flex: 0 0 auto; }
+
+/* Icon labels: hidden in the desktop top bar (tooltips do the work), shown
+   beside the icon in the mobile sidenav for clarity. */
+.nav-label { display: none; }
+.sidenav .nav-label { display: inline; line-height: 1; }
+.sidenav .nav-bell { position: static; }
+.sidenav .nav-bell .notif-badge { position: static; margin-left: 8px; box-shadow: none; }
+.sidenav .nav-cta { display: inline-block; margin: 8px 22px; }
+
+/* Mobile: keep the logo on the LEFT and move the hamburger to the RIGHT. */
+@media only screen and (max-width: 992px) {
+  .horus-nav .brand-logo { left: 15px; transform: none; }
+  .horus-nav .sidenav-trigger { float: right; margin: 0 15px 0 0; }
+}
+
+:root[data-theme="light"] .footer-copyright { background: var(--thumb); }
+
+/* ---- Hero ---- */
+.hero {
+  text-align: center; padding: 90px 0 70px;
+  background: radial-gradient(ellipse at top, #2a2522 0%, var(--bg) 70%);
+}
+.hero h1 { font-size: 3rem; letter-spacing: 0.06em; }
+.hero p { color: var(--muted); max-width: 520px; margin: 16px auto 28px; }
+
+/* ---- 3-step band ---- */
+.step-band {
+  background: linear-gradient(90deg, #b8905270, #c69a5d, #b8905270);
+  color: #241f1b;
+}
+.step-band .col { text-align: center; padding: 26px 0; }
+.step-band .step-label { font-size: 0.8rem; opacity: 0.8; }
+.step-band .step-title { font-size: 1.4rem; font-weight: 800; letter-spacing: 2px; }
+
+/* ---- Featured award banner (carousel) ---- */
+/* The banner is always a dark card, so its text is fixed light in BOTH themes
+   (never inherits the light-theme dark --text). */
+.award-banner {
+  position: relative;
+  background: linear-gradient(120deg, #10201c, #14100e);
+  border-radius: 10px; padding: 40px; margin: 40px 0;
+  color: #f3efe9;
+}
+.banner-slide { display: none; justify-content: space-between; gap: 24px; align-items: center; }
+.banner-slide.active { display: flex; animation: fadeIn 0.35s ease; }
+.award-banner h2 { font-size: 2.6rem; line-height: 1.05; margin: 0; color: #f3efe9; }
+.award-banner .tagline { color: #d9b784; font-size: 1.4rem; margin: 10px 0 14px; }
+.award-banner .banner-meta { color: #cfc6ba; margin: 0 0 18px; }
+.banner-brand .logo-mark { border-color: #d9b784; color: #d9b784; }
+.banner-controls {
+  display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 22px;
+}
+.banner-controls .carousel-btn { background: rgba(255,255,255,0.08); color: #f3efe9; }
+.banner-controls .carousel-btn:hover { background: var(--gold); color: #1c1a19; }
+
+/* ---- Gallery grid ---- */
+.section-title { text-align: center; margin: 40px 0 24px; font-size: 1.8rem; }
+.gallery {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+}
+@media (max-width: 992px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .gallery { grid-template-columns: 1fr; } }
+.card-tile {
+  background: var(--panel); border-radius: 8px; overflow: hidden; cursor: pointer;
+  transition: transform 0.15s ease; text-decoration: none; color: var(--text);
+  display: block;
+}
+.card-tile:hover { transform: translateY(-3px); }
+.card-tile .thumb {
+  width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: var(--thumb);
+  display: flex; align-items: center; justify-content: center; color: var(--muted);
+}
+.card-tile .thumb img { width: 100%; height: 100%; object-fit: cover; }
+.card-tile .meta { padding: 12px; }
+.card-tile .meta .title { font-weight: 600; }
+.card-tile .meta .sub { color: var(--muted); font-size: 0.85rem; }
+
+/* ---- Forms / panels ---- */
+.panel {
+  background: var(--panel); border-radius: 10px; padding: 28px; margin: 24px auto;
+}
+.panel input, .panel textarea, .panel select { color: var(--text) !important; }
+.panel .input-field label { color: var(--muted); }
+input:focus + label { color: var(--gold-light) !important; }
+.input-field input:focus { border-bottom: 1px solid var(--gold) !important; box-shadow: 0 1px 0 0 var(--gold) !important; }
+.field-error { color: var(--danger); font-size: 0.85rem; min-height: 1em; }
+
+/* ---- Rating widget ---- */
+.rating-widget .star { color: var(--gold); font-size: 28px; line-height: 1; }
+.rating-widget .star.clickable { cursor: pointer; }
+.rating-widget .star.clickable:hover { color: var(--gold-light); }
+.rating-summary { color: var(--muted); margin-top: 4px; }
+.judge-score { margin-top: 6px; color: var(--gold-light); }
+
+/* ---- Comments ---- */
+.comment-item { padding: 12px 0; border-bottom: 1px solid var(--border); list-style: none; }
+.comment-head { display: flex; align-items: center; gap: 8px; }
+.comment-author { font-weight: 600; }
+.comment-date { font-size: 0.8rem; margin-left: auto; }
+.badge-admin {
+  background: var(--gold); color: #1c1a19; font-size: 0.7rem; font-weight: 700;
+  padding: 1px 8px; border-radius: 10px; text-transform: uppercase;
+}
+
+/* ---- Detail ---- */
+.detail-image {
+  width: 100%; max-height: 460px; object-fit: cover; border-radius: 10px; background: var(--thumb);
+}
+.status-chip {
+  display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 0.8rem;
+  background: var(--thumb); color: var(--gold-light);
+}
+
+/* ---- Admin table ---- */
+.admin-table { width: 100%; color: var(--text); }
+.admin-table th { color: var(--gold-light); }
+.admin-table td, .admin-table th { border-color: var(--border); padding: 10px 12px; vertical-align: middle; }
+.admin-table.striped tr { border-bottom: 1px solid var(--border); }
+.admin-table.striped tbody tr:nth-child(odd) { background: rgba(255,255,255,0.03); }
+.admin-table td a { color: var(--gold-light); }
+/* Native selects (filter + actions) — legible dark styling everywhere in admin */
+select.browser-default {
+  background-color: var(--bg-alt); color: var(--text);
+  border: 1px solid #4a423c; border-radius: 6px; padding: 6px 10px; min-width: 160px;
+}
+select.browser-default:focus { border-color: var(--gold); outline: none; }
+
+/* Date/time inputs use the SAME box style as the status select (consistent
+   look for inputs that open a popup). Overrides Materialize's underline. */
+.input-field > input[type="datetime-local"],
+.input-field > input[type="date"],
+.input-field > input[type="time"] {
+  background-color: var(--bg-alt); color: var(--text);
+  border: 1px solid #4a423c; border-radius: 6px; padding: 8px 10px;
+  box-sizing: border-box; height: auto; margin-top: 4px;
+}
+.input-field > input[type="datetime-local"]:focus,
+.input-field > input[type="date"]:focus,
+.input-field > input[type="time"]:focus {
+  border: 1px solid var(--gold); box-shadow: none;
+}
+/* Make the native calendar icon visible on the dark theme. */
+:root[data-theme="dark"] input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+:root[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator,
+:root[data-theme="dark"] input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.85);
+}
+/* Dropdown option contrast (honoured by Chromium on Windows) */
+select.browser-default option {
+  background-color: #2b2724; color: var(--text);
+}
+select.browser-default option:checked,
+select.browser-default option:hover {
+  background-color: var(--gold); color: #1c1a19;
+}
+
+/* Admin sub-tabs. It is a <nav>, so override Materialize's default nav colour. */
+nav.admin-tabs {
+  background: transparent; box-shadow: none; height: auto; line-height: normal;
+  display: flex; gap: 10px; margin-bottom: 18px;
+}
+nav.admin-tabs a {
+  display: inline-flex; align-items: center; height: auto;
+  padding: 8px 18px; border-radius: 20px; color: var(--text); background: var(--panel);
+}
+nav.admin-tabs a:hover { background: #3a332e; }
+nav.admin-tabs a.active { background: var(--gold); color: #1c1a19; font-weight: 600; }
+
+/* ---- Footer ---- */
+.horus-footer { background: var(--bg-alt); padding-top: 30px; }
+.footer-cols {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.footer-col { display: flex; flex-direction: column; flex: 1 1 22%; min-width: 150px; }
+.footer-cols h6 { color: var(--muted); margin-bottom: 8px; }
+.footer-cols a { color: var(--text); margin: 3px 0; }
+.footer-brand { flex: 0 0 auto; align-items: flex-end; }
+.footer-copyright { background: #201c1a; margin-top: 24px; padding: 12px 0; color: var(--muted); }
+
+/* ---- Loading spinner ---- */
+.loader-wrap { display: flex; justify-content: center; padding: 40px 0; }
+.loader {
+  width: 42px; height: 42px; border-radius: 50%;
+  border: 4px solid var(--thumb); border-top-color: var(--gold);
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---- Competition badge ---- */
+.comp-badge {
+  display: inline-block; font-size: 0.72rem; font-weight: 600;
+  color: var(--gold-light); background: rgba(198,154,93,0.15);
+  border: 1px solid rgba(198,154,93,0.4); border-radius: 12px;
+  padding: 1px 8px; margin-top: 4px;
+}
+.winner-badge {
+  display: inline-block; font-size: 0.72rem; font-weight: 700;
+  color: #1c1a19; background: var(--gold); border-radius: 12px;
+  padding: 1px 8px; margin-left: 6px;
+}
+
+/* ---- Rating label tooltip ---- */
+.label-hint {
+  cursor: help; color: var(--muted); border: 1px solid var(--muted);
+  border-radius: 50%; width: 16px; height: 16px; line-height: 15px;
+  display: inline-block; text-align: center; font-size: 11px; margin-left: 6px;
+}
+
+/* ---- Awards carousel ---- */
+.awards-carousel { position: relative; margin-top: 10px; }
+.award-slide { display: none; }
+.award-slide.active { display: block; animation: fadeIn 0.35s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.award-slide-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.award-slide-head h2 { font-size: 2rem; margin: 0; }
+.award-window { color: var(--muted); margin: 6px 0 16px; }
+.status-chip.open { color: #7bd88f; }
+:root[data-theme="light"] .status-chip.open { color: #2e7d32; }
+.winner-card {
+  display: flex; align-items: center; gap: 16px;
+  background: linear-gradient(120deg, rgba(198,154,93,0.28), rgba(198,154,93,0.05));
+  border: 1px solid var(--gold); border-radius: 12px; padding: 16px 20px; margin: 16px 0;
+}
+.winner-card .trophy { font-size: 2.4rem; line-height: 1; }
+.winner-card .w-title { font-size: 1.2rem; font-weight: 700; }
+.winner-card .w-sub { color: var(--muted); }
+.carousel-controls { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 22px; }
+.carousel-btn {
+  background: var(--panel); color: var(--text); border: none; border-radius: 50%;
+  width: 44px; height: 44px; cursor: pointer; font-size: 1.3rem; line-height: 1;
+}
+.carousel-btn:hover { background: var(--gold); color: #1c1a19; }
+.carousel-dots { display: flex; gap: 8px; }
+.carousel-dots .dot { width: 10px; height: 10px; border-radius: 50%; background: #4a423c; cursor: pointer; border: none; padding: 0; }
+.carousel-dots .dot.active { background: var(--gold); }
+
+/* ---- Notifications list ---- */
+.notif-list .notif-row { background: var(--panel); border-radius: 8px; padding: 14px 18px; margin-bottom: 10px; }
+.notif-list .notif-row.unread { border-left: 3px solid var(--gold); }
+.notif-list .notif-row .n-title { font-weight: 600; }
+.notif-list .notif-row .n-msg { color: var(--muted); }

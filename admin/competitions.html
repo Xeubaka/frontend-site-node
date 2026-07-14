@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin · Competitions — Horus Awards</title>
+  <link rel="stylesheet" href="/assets/vendor/materialize/css/materialize.min.css">
+  <link rel="stylesheet" href="/assets/css/theme.css">
+</head>
+<body>
+  <div id="site-nav"></div>
+
+  <main class="container">
+    <h3 class="section-title">Admin Dashboard</h3>
+    <nav class="admin-tabs">
+      <a href="/admin/index.html">Moderation queue</a>
+      <a href="/admin/competitions.html" class="active">Competitions</a>
+    </nav>
+
+    <div class="panel">
+      <h5>Create competition</h5>
+      <form id="comp-form" novalidate>
+        <div class="row">
+          <div class="input-field col s12 m4">
+            <input id="comp-title" name="title" type="text">
+            <label for="comp-title">Title</label>
+          </div>
+          <div class="input-field col s12 m4">
+            <input id="comp-slug" name="slug" type="text">
+            <label for="comp-slug">Slug</label>
+          </div>
+          <div class="input-field col s12 m4">
+            <input id="comp-year" name="year" type="number" value="2026">
+            <label for="comp-year">Year</label>
+          </div>
+        </div>
+        <div class="row">
+          <div class="input-field col s12 m6">
+            <input id="comp-opens" name="opens" type="datetime-local">
+            <label class="active" for="comp-opens">Submissions open</label>
+          </div>
+          <div class="input-field col s12 m6">
+            <input id="comp-closes" name="closes" type="datetime-local">
+            <label class="active" for="comp-closes">Submissions close</label>
+          </div>
+        </div>
+        <button class="btn gold-btn" type="submit">Create</button>
+      </form>
+    </div>
+
+    <div id="comp-list"></div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="/assets/vendor/jquery/jquery.min.js"></script>
+  <script src="/assets/vendor/materialize/js/materialize.min.js"></script>
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/util.js"></script>
+  <script src="/assets/js/validators.js"></script>
+  <script src="/assets/js/auth.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/ws.js"></script>
+  <script src="/assets/js/partials.js"></script>
+  <script src="/assets/js/notifications.js"></script>
+  <script src="/assets/js/pages/admin-competitions.js"></script>
+</body>
+</html>

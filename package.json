@@ -1,0 +1,10 @@
+{
+  "name": "horus-awards-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Horus Awards frontend — MaterializeCSS + vanilla JS/jQuery, no build step.",
+  "scripts": {
+    "test": "node --test",
+    "test:coverage": "node --test --experimental-test-coverage"
+  }
+}

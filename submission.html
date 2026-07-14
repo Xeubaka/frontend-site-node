@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Submission — Horus Awards</title>
+  <link rel="stylesheet" href="assets/vendor/materialize/css/materialize.min.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body>
+  <div id="site-nav"></div>
+
+  <main class="container" id="detail-root">
+    <div id="detail" class="row">
+      <div class="col s12"><p class="grey-text">Loading…</p></div>
+    </div>
+
+    <div class="row">
+      <div class="col s12 m6">
+        <div class="panel">
+          <h5>Rating <span class="label-hint tooltipped" data-position="right" data-tooltip="Click a star to cast your vote">?</span></h5>
+          <div id="rating"></div>
+        </div>
+      </div>
+      <div class="col s12 m6">
+        <div class="panel">
+          <h5>Comments</h5>
+          <ul id="comments" class="comment-list"></ul>
+          <form id="comment-form" class="comment-form">
+            <div class="input-field">
+              <textarea id="comment-body" name="body" class="materialize-textarea" maxlength="2000"></textarea>
+              <label for="comment-body">Add a comment</label>
+            </div>
+            <button class="btn gold-btn" type="submit">Post</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/vendor/jquery/jquery.min.js"></script>
+  <script src="assets/vendor/materialize/js/materialize.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/util.js"></script>
+  <script src="assets/js/validators.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/ws.js"></script>
+  <script src="assets/js/gallery.js"></script>
+  <script src="assets/js/rating.js"></script>
+  <script src="assets/js/comments.js"></script>
+  <script src="assets/js/partials.js"></script>
+  <script src="assets/js/notifications.js"></script>
+  <script src="assets/js/pages/submission.js"></script>
+</body>
+</html>
